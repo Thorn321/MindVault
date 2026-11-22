@@ -14,7 +14,6 @@
             <ColumnDefinition Width="320"/>
         </Grid.ColumnDefinitions>
 
-        <!-- LEVÝ PANEL -->
         <Border Grid.Column="0"
                 Background="#202124"
                 Padding="15">
@@ -43,7 +42,6 @@
 
         </Border>
 
-        <!-- PROSTŘEDNÍ PANEL -->
         <Grid Grid.Column="1"
               Margin="20">
 
@@ -74,7 +72,6 @@
 
         </Grid>
 
-        <!-- AI PANEL -->
         <Border Grid.Column="2"
                 Background="#F3F3F3"
                 Padding="20">
