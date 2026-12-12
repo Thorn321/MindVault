@@ -1,105 +1,155 @@
 ﻿<Window x:Class="MindVault.Views.AddFileWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:MindVault.Views"
-        mc:Ignorable="d"
-        Title="Add File" Height="469" Width="592">
-    <Grid Margin="25">
+        Title="Přidat soubor"
+        Height="390"
+        Width="590"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="White">
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Grid>
 
-        <TextBlock Text="Přidat nový soubor"
-                   FontSize="26"
-                   FontWeight="Bold"
-                   Margin="0,0,0,25"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="170"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Row="1"
-                    Margin="0,0,0,15">
-
-            <TextBlock Text="Název"
-                       FontWeight="SemiBold"
-                       Margin="0,0,0,5"/>
-
-            <TextBox x:Name="FileNameTextBox"
-                     Height="32"/>
-        </StackPanel>
-
-        <StackPanel Grid.Row="2"
-                    Margin="0,0,0,15">
-
-            <TextBlock Text="Soubor"
-                       FontWeight="SemiBold"
-                       Margin="0,0,0,5"/>
+        <!-- LEVÝ PANEL -->
+        <Border Grid.Column="0"
+                Background="#202124"
+                Padding="22">
 
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="100"/>
-                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                <TextBox x:Name="FilePathTextBox"
-                         Height="32"
-                         IsReadOnly="True"
-                         Margin="0,0,10,0"/>
+                <TextBlock Text="MindVault"
+                           Foreground="White"
+                           FontSize="22"
+                           FontWeight="Bold"/>
 
-                <Button Grid.Column="1"
-                        Content="Procházet..."
-                        Height="32"
-                        Click="BrowseButton_Click"/>
+                <StackPanel Grid.Row="1"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="Přidat soubor"
+                               Foreground="White"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Vyber dokument, který chceš uložit do aktuální složky."
+                               Foreground="#BBBBBB"
+                               FontSize="13"
+                               TextWrapping="Wrap"
+                               LineHeight="20"/>
+
+                </StackPanel>
+
+                <TextBlock Grid.Row="2"
+                           Text="PDF • DOCX • TXT"
+                           Foreground="#888888"
+                           FontSize="11"/>
+
             </Grid>
 
-        </StackPanel>
+        </Border>
 
-        <StackPanel Grid.Row="3"
-                    Margin="0,0,0,15">
+        <!-- OBSAH -->
+        <Grid Grid.Column="1"
+              Margin="30">
 
-            <TextBlock Text="Složka"
-                       FontWeight="SemiBold"
-                       Margin="0,0,0,5"/>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-            <ComboBox x:Name="FolderComboBox"
-                      Height="32">
+            <!-- NADPIS -->
+            <TextBlock Text="Nový dokument"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Margin="0,0,0,25"/>
 
-                <ComboBoxItem Content="Všechny soubory"/>
-                <ComboBoxItem Content="Škola"/>
-                <ComboBoxItem Content="Osobní"/>
-                <ComboBoxItem Content="Projekty"/>
+            <!-- SOUBOR -->
+            <StackPanel Grid.Row="1"
+                        Margin="0,0,0,18">
 
-            </ComboBox>
+                <TextBlock Text="Soubor"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
 
-        </StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                    </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="4"
-                   Text="Podporované formáty: PDF, DOCX, TXT..."
-                   Foreground="Gray"
-                   Margin="0,10,0,0"/>
+                    <TextBox x:Name="FilePathTextBox"
+                             Height="35"
+                             Padding="7"
+                             IsReadOnly="True"
+                             Margin="0,0,10,0"/>
 
-        <StackPanel Grid.Row="5"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Right"
-                    Margin="0,20,0,0">
+                    <Button Grid.Column="1"
+                            Content="Procházet..."
+                            Height="35"
+                            Click="BrowseButton_Click"/>
 
-            <Button Content="Zrušit"
-                    Width="90"
-                    Height="35"
-                    Margin="0,0,10,0"
-                    Click="CancelButton_Click"/>
+                </Grid>
 
-            <Button Content="Přidat"
-                    Width="90"
-                    Height="35"
-                    Click="AddButton_Click"/>
+            </StackPanel>
 
-        </StackPanel>
+            <!-- NÁZEV -->
+            <StackPanel Grid.Row="2"
+                        Margin="0,0,0,15">
+
+                <TextBlock Text="Název dokumentu"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6"/>
+
+                <TextBox x:Name="FileNameTextBox"
+                         Height="35"
+                         Padding="7"/>
+
+            </StackPanel>
+
+            <!-- INFO -->
+            <TextBlock Grid.Row="3"
+                       Text="Soubor bude uložen do aktuálně otevřené složky."
+                       Foreground="#777777"
+                       FontSize="12"
+                       Margin="0,5,0,0"/>
+
+            <!-- TLAČÍTKA -->
+            <StackPanel Grid.Row="4"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0,25,0,0">
+
+                <Button Content="Zrušit"
+                        Width="90"
+                        Height="36"
+                        Margin="0,0,10,0"
+                        Click="CancelButton_Click"/>
+
+                <Button Content="Přidat"
+                        Width="90"
+                        Height="36"
+                        Background="#202124"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Click="AddButton_Click"/>
+
+            </StackPanel>
+
+        </Grid>
 
     </Grid>
 

@@ -15,57 +15,71 @@ namespace MindVault.Views
 {
     public partial class AddFileWindow : Window
     {
+        public string SelectedFilePath { get; private set; } = "";
+
+        public string DocumentName =>
+            FileNameTextBox.Text.Trim();
+
         public AddFileWindow()
         {
             InitializeComponent();
         }
 
-        private void AddButton_Click(object sender, RoutedEventArgs e)
+        private void BrowseButton_Click(
+            object sender,
+            RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(FilePathTextBox.Text))
+            var dialog = new OpenFileDialog
+            {
+                Filter =
+                    "Podporované soubory|*.pdf;*.docx;*.txt|" +
+                    "PDF|*.pdf|" +
+                    "Word|*.docx|" +
+                    "Text|*.txt"
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                SelectedFilePath = dialog.FileName;
+
+                FilePathTextBox.Text =
+                    dialog.FileName;
+
+                FileNameTextBox.Text =
+                    System.IO.Path.GetFileName(dialog.FileName);
+            }
+        }
+
+        private void AddButton_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(
+                    SelectedFilePath))
             {
                 MessageBox.Show(
-                    "Nejdříve vyber soubor.",
-                    "MindVault",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                    "Nejdříve vyber soubor.");
 
                 return;
             }
 
-            MessageBox.Show(
-                "Soubor byl přidán.",
-                "MindVault");
+            if (string.IsNullOrWhiteSpace(
+                    DocumentName))
+            {
+                MessageBox.Show(
+                    "Zadej název dokumentu.");
+
+                return;
+            }
 
             DialogResult = true;
-            Close();
         }
 
-        private void BrowseButton_Click(object sender, RoutedEventArgs e)
-        {
-            OpenFileDialog dialog = new OpenFileDialog();
-
-            dialog.Filter =
-                "Podporované soubory|*.pdf;*.docx;*.txt|" +
-                "PDF soubory|*.pdf|" +
-                "Word dokumenty|*.docx|" +
-                "Textové soubory|*.txt|" +
-                "Všechny soubory|*.*";
-
-            if (dialog.ShowDialog() == true)
-            {
-                FilePathTextBox.Text = dialog.FileName;
-
-                // automaticky doplní název
-                FileNameTextBox.Text =
-                    System.IO.Path.GetFileName(dialog.FileName);
-                }
-        }
-
-        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        private void CancelButton_Click(
+            object sender,
+            RoutedEventArgs e)
         {
             DialogResult = false;
-            Close();
         }
     }
 }

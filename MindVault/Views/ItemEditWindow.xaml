@@ -1,0 +1,88 @@
+﻿<Window x:Class="MindVault.Views.ItemEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MindVault"
+        Height="285"
+        Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="White">
+
+    <Grid Margin="25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="HeaderText"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   Margin="0,0,0,25"/>
+
+        <!-- PŘEJMENOVÁNÍ -->
+
+        <StackPanel Grid.Row="1"
+                    x:Name="RenamePanel">
+
+            <TextBlock Text="Nový název"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+
+            <TextBox x:Name="NameTextBox"
+                     Height="36"
+                     FontSize="14"
+                     Padding="8"
+                     MaxLength="255"
+                     VerticalContentAlignment="Center"/>
+
+        </StackPanel>
+
+        <!-- PŘESOUVÁNÍ -->
+
+        <StackPanel Grid.Row="1"
+                    x:Name="MovePanel"
+                    Visibility="Collapsed">
+
+            <TextBlock Text="Cílová složka"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+
+            <ComboBox x:Name="TargetComboBox"
+                      DisplayMemberPath="Name"
+                      Height="36"
+                      FontSize="13"
+                      MaxDropDownHeight="300"/>
+
+        </StackPanel>
+
+        <!-- TLAČÍTKA -->
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+
+            <Button Content="Zrušit"
+                    Width="90"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    IsCancel="True"/>
+
+            <Button x:Name="ConfirmButton"
+                    Content="Uložit"
+                    Width="100"
+                    Height="35"
+                    Background="#202124"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    BorderThickness="0"
+                    IsDefault="True"
+                    Click="ConfirmButton_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>
