@@ -307,9 +307,9 @@
                                   SelectionChanged="Filter_SelectionChanged">
 
                             <ComboBoxItem Content="Všechny" Tag="all"/>
-                            <ComboBoxItem Content="Pod 1 MiB" Tag="small"/>
-                            <ComboBoxItem Content="1–10 MiB" Tag="medium"/>
-                            <ComboBoxItem Content="Nad 10 MiB" Tag="large"/>
+                            <ComboBoxItem Content="Pod 1 MB" Tag="small"/>
+                            <ComboBoxItem Content="1–10 MB" Tag="medium"/>
+                            <ComboBoxItem Content="Nad 10 MB" Tag="large"/>
 
                         </ComboBox>
 

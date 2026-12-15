@@ -7,7 +7,7 @@ namespace MindVault.Services
 {
     public class DocumentFilterService
     {
-        private const long MiB = 1024L * 1024;
+        private const long MB = 1000L * 1000;
 
         public List<Document> ApplyFilters(
             IEnumerable<Document> documents,
@@ -56,7 +56,7 @@ namespace MindVault.Services
 
                     query = query.Where(d =>
                         d.FileSize.HasValue &&
-                        d.FileSize.Value < MiB);
+                        d.FileSize.Value < MB);
 
                     break;
 
@@ -64,8 +64,8 @@ namespace MindVault.Services
 
                     query = query.Where(d =>
                         d.FileSize.HasValue &&
-                        d.FileSize.Value >= MiB &&
-                        d.FileSize.Value <= 10 * MiB);
+                        d.FileSize.Value >= MB &&
+                        d.FileSize.Value <= 10 * MB);
 
                     break;
 
@@ -73,7 +73,7 @@ namespace MindVault.Services
 
                     query = query.Where(d =>
                         d.FileSize.HasValue &&
-                        d.FileSize.Value > 10 * MiB);
+                        d.FileSize.Value > 10 * MB);
 
                     break;
             }

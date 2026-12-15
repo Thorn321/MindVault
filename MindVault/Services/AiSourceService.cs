@@ -26,7 +26,7 @@ namespace MindVault.Services
     {
         public const int MaxSourceCharacters = 6000;
 
-        private const long MaxFileSize = 25L * 1024 * 1024;
+        private const long MaxFileSize = 25L * 1000 * 1000;
 
 
         // =====================================================
@@ -211,7 +211,7 @@ namespace MindVault.Services
 
             if (new FileInfo(path).Length > MaxFileSize)
                 throw new IOException(
-                    "Dokument překračuje aktuální limit 25 MiB.");
+                    "Dokument překračuje aktuální limit 25 MB.");
 
             string extension =
                 Path.GetExtension(path).ToLowerInvariant();
